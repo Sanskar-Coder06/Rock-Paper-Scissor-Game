@@ -1,0 +1,55 @@
+import random
+
+ask = input("Do You Want To Play (Yes/No):").lower()
+
+comp_score = 0
+user_score = 0
+tie_score = 0
+
+while ask == "yes":
+
+    choices = ["rock", "paper", "scissor"]
+
+    comp = random.choice(choices)
+
+    user = input("Rock / Paper / Scissor: ").lower()
+
+    print("Computer Choose" ,comp)
+    print("And You Choose" ,user)
+
+    if user == comp:
+        tie_score += 1
+        print("It's A Tie")
+        
+    elif user == "rock" and comp == "scissor":
+        user_score += 1
+        print("So You Win")
+
+    elif user == "paper" and comp == "rock":
+        user_score += 1
+        print("So You Win")
+
+    elif user == "scissor" and comp == "paper":
+        user_score += 1
+        print("So You Win")
+
+    elif comp == "rock" and user == "scissor":
+        comp_score += 1
+        print("So You Lose")
+
+    elif comp == "paper" and user == "rock":
+        comp_score += 1
+        print("So You Lose")
+
+    elif comp == "scissor" and user == "paper":
+        comp_score += 1
+        print("So You Lose")
+
+    else:
+        print("Please Enter Valid Value")
+
+    ask = input("Do You Want To Play Again (Yes/No): ").lower()
+
+print("Your Score Is:", user_score)
+print("Computer Score Is:", comp_score)
+print("Total Ties Are:", tie_score)
